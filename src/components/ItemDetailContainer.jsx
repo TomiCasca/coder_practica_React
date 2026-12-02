@@ -1,32 +1,37 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router'
+import { getProductById } from '../services/products'
 import ItemDetail from './ItemDetail'
 import ItemDetailSkeleton from './ItemDetailSkeleton'
+import ErrorMessage from './ErrorMessage'
 import NotFound from './NotFound'
 
 function ItemDetailContainer () {
   const { id } = useParams()
-  const [data, setData] = useState({ id: null, item: null })
+  const [attempt, setAttempt] = useState(0)
+  const currentKey = `${id}-${attempt}`
 
-  const loading = data.id !== id
+  const [result, setResult] = useState({ key: null, item: null, error: null })
+  const loading = result.key !== currentKey
 
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/${id}`)
-      .then(res => {
-        if (!res.ok) throw new Error('Producto no encontrado')
-        return res.json()
+    let ignore = false
+
+    getProductById(id)
+      .then(item => { if (!ignore) setResult({ key: currentKey, item, error: null }) })
+      .catch(() => {
+        if (!ignore) setResult({ key: currentKey, item: null, error: 'No pudimos cargar el producto.' })
       })
-      .then(item => setData({ id, item }))
-      .catch(err => {
-        console.error(err)
-        setData({ id, item: null })
-      })
-  }, [id])
+
+    return () => { ignore = true }
+  }, [id, currentKey])
 
   if (loading) return <ItemDetailSkeleton />
-  if (!data.item) return <NotFound />
+  if (result.error) return <ErrorMessage message={result.error} onRetry={() => setAttempt(a => a + 1)} />
+  if (!result.item) return <NotFound />
 
-  return <ItemDetail item={data.item} />
+  // key={id}: si navegás a otro producto, el detalle arranca de cero (talle, contador, aviso)
+  return <ItemDetail key={result.item.id} item={result.item} />
 }
 
 export default ItemDetailContainer

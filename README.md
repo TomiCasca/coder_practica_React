@@ -1,16 +1,51 @@
-# React + Vite
+# Puru STWD 🛒
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+E-commerce de streetwear unisex hecho con React para el curso de React de Coderhouse.
+Los productos y las órdenes viven en **Cloud Firestore** y los usuarios se autentican con **Firebase Auth**.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Catálogo desde Firestore con filtro por categoría y orden por precio
+- Detalle de producto con control de stock
+- Carrito global con Context API (persistido en `localStorage`):
+  - agregar sin duplicar (si el producto ya está, suma la cantidad)
+  - modificar cantidades, eliminar productos y vaciar el carrito
+  - subtotales, total y contador en el ícono del carrito
+- Registro, inicio y cierre de sesión con email y contraseña
+- Checkout con renderizado condicional: si no hay sesión muestra el acceso, si hay sesión muestra el formulario de compra
+- La compra se guarda en la colección `orders` de Firestore y se muestra el ID generado
+- Estados de carga (skeletons) y mensajes de error con reintento
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · Vite · React Router · Firebase (Firestore + Auth) · Tailwind CSS + daisyUI · Vercel
 
-## Expanding the ESLint configuration
+## Cómo correrlo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. `npm install`
+2. Copiá `.env.example` como `.env.local` y completá los datos de tu app web de Firebase
+3. `npm run dev` y abrí `http://localhost:5173`
+
+## Estructura
+
+```
+src/
+├── components/   # UI: Navbar, Item, ItemDetail, ItemCount, AuthForm, etc.
+├── context/      # CartContext y AuthContext
+├── data/         # Categorías de la tienda
+├── firebase/     # Inicialización de Firebase
+├── hooks/        # useCart, useAuth
+├── pages/        # Cart, Checkout, Login, OrderConfirmation
+├── router/       # Rutas
+├── services/     # Acceso a Firestore (productos y órdenes)
+└── utils/        # Formato de precios y mensajes de error
+scripts/
+└── products.json # Catálogo cargado en Firestore
+```
+
+## Firestore
+
+- `products`: solo lectura.
+- `orders`: cada usuario puede crear y leer solo sus propias órdenes.
+
+Fotos de [Unsplash](https://unsplash.com).

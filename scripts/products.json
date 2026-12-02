@@ -1,0 +1,452 @@
+[
+  {
+    "id": "remera-essential-blanca",
+    "title": "Remera Oversize Essential",
+    "color": "Blanco",
+    "category": "remeras",
+    "price": 32000,
+    "stock": 25,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?w=900&q=80&auto=format&fit=crop",
+    "description": "Remera de algodón peinado 24/1 con calce oversize y hombros caídos. El básico que combina con todo."
+  },
+  {
+    "id": "remera-boxy-negra",
+    "title": "Remera Boxy",
+    "color": "Negro",
+    "category": "remeras",
+    "price": 34000,
+    "stock": 20,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1661110546797-d86cc72a2765?w=900&q=80&auto=format&fit=crop",
+    "description": "Corte boxy, cuello reforzado y tela pesada de 220 g. Pensada para usarse suelta."
+  },
+  {
+    "id": "remera-grafica-garden",
+    "title": "Remera Gráfica Garden",
+    "color": "Negro",
+    "category": "remeras",
+    "price": 38000,
+    "stock": 15,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1604508230015-5a54faf1fa56?w=900&q=80&auto=format&fit=crop",
+    "description": "Estampa frontal en serigrafía de alta densidad. Algodón 100% y lavado suave."
+  },
+  {
+    "id": "remera-grafica-tiger",
+    "title": "Remera Gráfica Tiger",
+    "color": "Blanco",
+    "category": "remeras",
+    "price": 38000,
+    "stock": 12,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1525393839361-867d646aea41?w=900&q=80&auto=format&fit=crop",
+    "description": "Gráfica vintage en el pecho con efecto craquelado. Calce regular."
+  },
+  {
+    "id": "hoodie-heavyweight-arena",
+    "title": "Hoodie Heavyweight",
+    "color": "Arena",
+    "category": "buzos",
+    "price": 72000,
+    "stock": 18,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?w=900&q=80&auto=format&fit=crop",
+    "description": "Frisa invisible de 400 g, capucha doble y bolsillo canguro. Abriga sin perder la caída."
+  },
+  {
+    "id": "hoodie-mocha",
+    "title": "Hoodie Mocha",
+    "color": "Marrón",
+    "category": "buzos",
+    "price": 72000,
+    "stock": 14,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=900&q=80&auto=format&fit=crop",
+    "description": "Color tierra teñido en prenda, puños y cintura acanalados. Calce relajado."
+  },
+  {
+    "id": "hoodie-classic-blanco",
+    "title": "Hoodie Classic",
+    "color": "Blanco",
+    "category": "buzos",
+    "price": 70000,
+    "stock": 10,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1615397587950-3cbb55f95b77?w=900&q=80&auto=format&fit=crop",
+    "description": "El hoodie de siempre con logo bordado en el pecho. Frisa peinada por dentro."
+  },
+  {
+    "id": "hoodie-forest",
+    "title": "Hoodie Forest",
+    "color": "Verde",
+    "category": "buzos",
+    "price": 74000,
+    "stock": 8,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1565978771542-0db9ab9ad3de?w=900&q=80&auto=format&fit=crop",
+    "description": "Verde bosque, capucha amplia y costuras flatlock. Edición limitada."
+  },
+  {
+    "id": "crewneck-tangerine",
+    "title": "Buzo Crewneck Tangerine",
+    "color": "Naranja",
+    "category": "buzos",
+    "price": 58000,
+    "stock": 16,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=900&q=80&auto=format&fit=crop",
+    "description": "Buzo cuello redondo en frisa liviana. Un color que levanta cualquier outfit."
+  },
+  {
+    "id": "crewneck-midnight",
+    "title": "Buzo Crewneck Midnight",
+    "color": "Azul noche",
+    "category": "buzos",
+    "price": 58000,
+    "stock": 20,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=900&q=80&auto=format&fit=crop",
+    "description": "Crewneck azul noche con parche tejido. Calce regular y tela de algodón rústico."
+  },
+  {
+    "id": "bomber-cobre",
+    "title": "Campera Bomber Cobre",
+    "color": "Cobre",
+    "category": "camperas",
+    "price": 115000,
+    "stock": 9,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900&q=80&auto=format&fit=crop",
+    "description": "Bomber de nylon satinado con forro liviano, bolsillo utilitario en la manga y puños elastizados."
+  },
+  {
+    "id": "campera-jean-trucker",
+    "title": "Campera de Jean Trucker",
+    "color": "Índigo",
+    "category": "camperas",
+    "price": 98000,
+    "stock": 11,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=900&q=80&auto=format&fit=crop",
+    "description": "Denim rígido de 13 oz con cuello de pana. Se gasta y mejora con el uso."
+  },
+  {
+    "id": "puffer-glaciar",
+    "title": "Puffer Glaciar",
+    "color": "Blanco hielo",
+    "category": "camperas",
+    "price": 165000,
+    "stock": 6,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?w=900&q=80&auto=format&fit=crop",
+    "description": "Campera inflable con relleno sintético de alto volumen y cuello alto. Para los días más fríos."
+  },
+  {
+    "id": "rompevientos-color-block",
+    "title": "Rompevientos Color Block",
+    "color": "Multicolor",
+    "category": "camperas",
+    "price": 89000,
+    "stock": 13,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1571867424485-369464ed33cc?w=900&q=80&auto=format&fit=crop",
+    "description": "Nylon ultraliviano repelente al agua, capucha guardable y bloques de color."
+  },
+  {
+    "id": "puffer-gloss-negro",
+    "title": "Puffer Gloss",
+    "color": "Negro",
+    "category": "camperas",
+    "price": 175000,
+    "stock": 5,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1769689387719-f11faac08cbe?w=900&q=80&auto=format&fit=crop",
+    "description": "Acabado brillante, capucha desmontable y cierre doble. La pieza estrella del invierno."
+  },
+  {
+    "id": "jean-relaxed-stone",
+    "title": "Jean Relaxed Stone Wash",
+    "color": "Celeste",
+    "category": "pantalones",
+    "price": 79000,
+    "stock": 17,
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1715758890151-2c15d5d482aa?w=900&q=80&auto=format&fit=crop",
+    "description": "Calce relajado tiro medio con lavado stone. Denim 100% algodón."
+  },
+  {
+    "id": "cargo-skate-negro",
+    "title": "Cargo Skate",
+    "color": "Negro",
+    "category": "pantalones",
+    "price": 82000,
+    "stock": 15,
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1584302052177-2e90841dad6a?w=900&q=80&auto=format&fit=crop",
+    "description": "Gabardina resistente con seis bolsillos y botamanga ajustable. Hecho para andar."
+  },
+  {
+    "id": "jogger-fleece-gris",
+    "title": "Jogger Fleece",
+    "color": "Gris melange",
+    "category": "pantalones",
+    "price": 54000,
+    "stock": 22,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1602573991155-21f0143bb45c?w=900&q=80&auto=format&fit=crop",
+    "description": "Jogger de frisa con cordón y bolsillos laterales. Comodidad de entrecasa, look de calle."
+  },
+  {
+    "id": "jean-baggy-indigo",
+    "title": "Jean Baggy",
+    "color": "Índigo",
+    "category": "pantalones",
+    "price": 85000,
+    "stock": 10,
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1774413511100-54f34b2912e5?w=900&q=80&auto=format&fit=crop",
+    "description": "Silueta baggy de pierna ancha, tiro bajo y lavado oscuro. El jean del momento."
+  },
+  {
+    "id": "zapatillas-skate-bordo",
+    "title": "Zapatillas Skate Low",
+    "color": "Bordó",
+    "category": "zapatillas",
+    "price": 99000,
+    "stock": 12,
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=900&q=80&auto=format&fit=crop",
+    "description": "Capellada de gamuza, suela vulcanizada de goma y puntera reforzada para el skate."
+  },
+  {
+    "id": "zapatillas-pastel-low",
+    "title": "Zapatillas Pastel Low",
+    "color": "Pastel",
+    "category": "zapatillas",
+    "price": 125000,
+    "stock": 7,
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900&q=80&auto=format&fit=crop",
+    "description": "Cuero sintético en tonos pastel y plataforma de 4 cm. Livianas y cómodas."
+  },
+  {
+    "id": "runner-retro",
+    "title": "Runner Retro",
+    "color": "Multicolor",
+    "category": "zapatillas",
+    "price": 135000,
+    "stock": 8,
+    "sizes": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=900&q=80&auto=format&fit=crop",
+    "description": "Inspiradas en el running de los 90: malla respirable, overlays de gamuza y entresuela de EVA."
+  },
+  {
+    "id": "gorra-trucker-blanca",
+    "title": "Gorra Trucker",
+    "color": "Blanco",
+    "category": "accesorios",
+    "price": 28000,
+    "stock": 30,
+    "sizes": [
+      "Único"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900&q=80&auto=format&fit=crop",
+    "description": "Frente de espuma, red trasera y cierre a presión ajustable."
+  },
+  {
+    "id": "gorra-washed-gris",
+    "title": "Gorra Washed",
+    "color": "Gris",
+    "category": "accesorios",
+    "price": 26000,
+    "stock": 25,
+    "sizes": [
+      "Único"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=900&q=80&auto=format&fit=crop",
+    "description": "Gabardina lavada con visera curva y hebilla metálica. Look gastado desde el día uno."
+  },
+  {
+    "id": "beanie-logo-negro",
+    "title": "Beanie Logo",
+    "color": "Negro",
+    "category": "accesorios",
+    "price": 22000,
+    "stock": 28,
+    "sizes": [
+      "Único"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1618354691792-d1d42acfd860?w=900&q=80&auto=format&fit=crop",
+    "description": "Gorro de punto acanalado con doblez y parche tejido."
+  },
+  {
+    "id": "tote-kraft",
+    "title": "Tote Bag Kraft",
+    "color": "Arena",
+    "category": "accesorios",
+    "price": 19000,
+    "stock": 20,
+    "sizes": [
+      "Único"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&q=80&auto=format&fit=crop",
+    "description": "Bolsa de lona gruesa con manijas largas. Entra todo."
+  },
+  {
+    "id": "tote-line-negra",
+    "title": "Tote Bag Line",
+    "color": "Negro",
+    "category": "accesorios",
+    "price": 21000,
+    "stock": 18,
+    "sizes": [
+      "Único"
+    ],
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1578237493287-8d4d2b03591a?w=900&q=80&auto=format&fit=crop",
+    "description": "Tote negra con ilustración de línea fina bordada."
+  }
+]

@@ -1,8 +1,12 @@
 import Item from './Item'
 
 function ItemList ({ items }) {
+  if (items.length === 0) {
+    return <p className='text-center opacity-70 py-16'>No hay productos en esta categoría por ahora.</p>
+  }
+
   return (
-    <div className='mt-5 grid grid-cols-1 px-5 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:px-10'>
+    <div className='grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10'>
       {items.map(item => <Item item={item} key={item.id} />)}
     </div>
   )

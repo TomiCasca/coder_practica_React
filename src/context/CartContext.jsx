@@ -7,7 +7,7 @@ export function CartProvider ({ children }) {
   // Al iniciar, intenta leer el carrito guardado; si no hay o está roto, arranca vacío
   const [cart, setCart] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('cart')) ?? []
+      return JSON.parse(localStorage.getItem('puru-carrito')) ?? []
     } catch {
       return []
     }
@@ -15,11 +15,13 @@ export function CartProvider ({ children }) {
 
   // Cada vez que cambia el carrito, lo guarda
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart))
+    localStorage.setItem('puru-carrito', JSON.stringify(cart))
   }, [cart])
 
+  // ¿El producto ya está en el carrito?
   const isInCart = (id) => cart.some(prod => prod.id === id)
 
+  // Agregar: si ya existe, suma la cantidad; si no, lo agrega al final
   const addItem = (item, quantity) => {
     setCart(prev => {
       const exists = prev.some(prod => prod.id === item.id)
@@ -36,7 +38,7 @@ export function CartProvider ({ children }) {
         id: item.id,
         title: item.title,
         price: item.price,
-        thumbnail: item.thumbnail,
+        image: item.image,
         stock: item.stock,
         quantity
       }
@@ -50,7 +52,7 @@ export function CartProvider ({ children }) {
     setCart(prev => prev.filter(prod => prod.id !== itemId))
   }
 
-    // Cambiar la cantidad de un producto (entre 1 y su stock)
+  // Cambiar la cantidad de un producto (entre 1 y su stock)
   const updateQuantity = (itemId, quantity) => {
     setCart(prev =>
       prev.map(prod =>
@@ -64,7 +66,7 @@ export function CartProvider ({ children }) {
   // Vaciar el carrito
   const clear = () => setCart([])
 
-  // Valores calculados (estado derivado, no hace falta guardarlos)
+  // Valores calculados (estado derivado)
   const totalQuantity = cart.reduce((acc, prod) => acc + prod.quantity, 0)
   const totalPrice = cart.reduce((acc, prod) => acc + prod.price * prod.quantity, 0)
 
@@ -78,6 +80,7 @@ export function CartProvider ({ children }) {
     totalQuantity,
     totalPrice
   }
+
   return (
     <CartContext value={value}>
       {children}

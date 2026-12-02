@@ -1,109 +1,107 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart'
+import { formatPrice } from '../utils/format'
 
-const formatPrice = (n) => `$${n.toFixed(2)}`
+const FREE_SHIPPING = 150000
 
 function Cart () {
-const { cart, removeItem, updateQuantity, clear, totalPrice, totalQuantity } = useCart()
-  const [showCheckoutMsg, setShowCheckoutMsg] = useState(false)
+  const { cart, removeItem, updateQuantity, clear, totalPrice, totalQuantity } = useCart()
 
   // Carrito vacío
   if (cart.length === 0) {
     return (
-      <div className='flex flex-col items-center gap-4 mt-20 px-5 text-center'>
-        <h2 className='text-2xl font-semibold'>Tu carrito está vacío</h2>
+      <div className='flex flex-col items-center gap-4 py-24 px-4 text-center'>
+        <h1 className='font-display text-3xl uppercase'>Tu carrito está vacío</h1>
         <p className='opacity-70'>Todavía no agregaste productos.</p>
-        <Link to='/' className='btn btn-primary'>Ver productos</Link>
+        <Link to='/' className='btn btn-primary uppercase tracking-wide'>Ver productos</Link>
       </div>
     )
   }
 
-  // Carrito con productos
+  const missingForFreeShipping = FREE_SHIPPING - totalPrice
+
   return (
-    <div className='px-5 lg:px-10 mt-5 max-w-5xl mx-auto'>
-      <h1 className='text-3xl font-semibold mb-5'>Tu carrito</h1>
+    <div className='max-w-7xl mx-auto px-4 lg:px-10 mt-8'>
+      <h1 className='font-display text-3xl md:text-4xl uppercase mb-8'>Tu carrito</h1>
 
-      <div className='overflow-x-auto bg-base-300 rounded-box'>
-        <table className='table'>
-          <thead>
-            <tr>
-              <th>Producto</th>
-              <th className='text-center'>Cantidad</th>
-              <th className='text-right'>Precio unitario</th>
-              <th className='text-right'>Subtotal</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {cart.map(prod => (
-              <tr key={prod.id}>
-                <td>
-                  <div className='flex items-center gap-3'>
-                    <img src={prod.thumbnail} alt={prod.title} className='w-12 h-12 rounded object-cover bg-base-100' />
-                    <Link to={`/item/${prod.id}`} className='link link-hover font-medium'>
-                      {prod.title}
-                    </Link>
-                  </div>
-                </td>
-                <td>
-                  <div className='flex items-center justify-center gap-2'>
+      <div className='grid lg:grid-cols-[1fr_360px] gap-10 items-start'>
+        <ul className='divide-y divide-base-300 border-y border-base-300'>
+          {cart.map(line => (
+              <li key={line.id} className='flex gap-4 py-5'>
+                <Link to={`/item/${line.id}`} className='w-24 sm:w-28 shrink-0 aspect-[4/5] bg-base-300 overflow-hidden'>
+                  <img src={line.image} alt={line.title} className='w-full h-full object-cover' />
+                </Link>
+
+                <div className='flex-1 flex flex-col gap-2'>
+                  <div className='flex justify-between gap-3'>
+                    <div>
+                      <Link to={`/item/${line.id}`} className='font-semibold hover:underline underline-offset-4'>
+                        {line.title}
+                      </Link>
+                      <p className='text-sm opacity-70'>Precio unitario: {formatPrice(line.price)}</p>
+                    </div>
                     <button
-                      className='btn btn-xs btn-square'
-                      onClick={() => updateQuantity(prod.id, prod.quantity - 1)}
-                      disabled={prod.quantity <= 1}
-                      aria-label='Restar uno'
+                      className='btn btn-ghost btn-sm btn-square'
+                      onClick={() => removeItem(line.id)}
+                      aria-label={`Eliminar ${line.title}`}
                     >
-                      −
-                    </button>
-                    <span className='w-6 text-center'>{prod.quantity}</span>
-                    <button
-                      className='btn btn-xs btn-square'
-                      onClick={() => updateQuantity(prod.id, prod.quantity + 1)}
-                      disabled={prod.quantity >= prod.stock}
-                      aria-label='Sumar uno'
-                    >
-                      +
+                      ✕
                     </button>
                   </div>
-                </td>
-                <td className='text-right'>{formatPrice(prod.price)}</td>
-                <td className='text-right font-medium'>{formatPrice(prod.price * prod.quantity)}</td>
-                <td className='text-right'>
-                  <button
-                    className='btn btn-ghost btn-sm text-error'
-                    onClick={() => removeItem(prod.id)}
-                    aria-label={`Eliminar ${prod.title}`}
-                  >
-                    ✕
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
 
-      <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6'>
-        <button className='btn btn-outline btn-error' onClick={clear}>
-          Vaciar carrito
-        </button>
+                  <div className='flex items-end justify-between mt-auto'>
+                    <div className='join border border-base-content'>
+                      <button
+                        className='btn btn-ghost btn-sm join-item'
+                        onClick={() => updateQuantity(line.id, line.quantity - 1)}
+                        disabled={line.quantity <= 1}
+                        aria-label='Restar uno'
+                      >
+                        −
+                      </button>
+                      <span className='join-item w-9 flex items-center justify-center text-sm font-semibold'>{line.quantity}</span>
+                      <button
+                        className='btn btn-ghost btn-sm join-item'
+                        onClick={() => updateQuantity(line.id, line.quantity + 1)}
+                        disabled={line.quantity >= line.stock}
+                        aria-label='Sumar uno'
+                      >
+                        +
+                      </button>
+                    </div>
+                    <p className='font-semibold'>Subtotal: {formatPrice(line.price * line.quantity)}</p>
+                  </div>
+                </div>
+              </li>
+          ))}
+        </ul>
 
-        <div className='flex flex-col items-end gap-2'>
-          <p className='opacity-70'>{totalQuantity} {totalQuantity === 1 ? 'producto' : 'productos'}</p>
-          <p className='text-2xl font-semibold'>
-            Total: <span className='text-green-500'>{formatPrice(totalPrice)}</span>
-          </p>
-          <button className='btn btn-primary' onClick={() => setShowCheckoutMsg(true)}>
-            Finalizar compra
-          </button>
-          {showCheckoutMsg && (
-            <p className='text-sm opacity-70'>El checkout estará disponible en la próxima entrega.</p>
+        <aside className='bg-base-200 p-6 flex flex-col gap-4 lg:sticky lg:top-32'>
+          <h2 className='font-semibold uppercase tracking-wide'>Resumen</h2>
+          <div className='flex justify-between text-sm'>
+            <span>Productos ({totalQuantity})</span>
+            <span>{formatPrice(totalPrice)}</span>
+          </div>
+          <div className='flex justify-between text-sm'>
+            <span>Envío</span>
+            <span>{missingForFreeShipping <= 0 ? 'Gratis' : 'A calcular'}</span>
+          </div>
+          {missingForFreeShipping > 0 && (
+            <p className='text-xs bg-accent text-accent-content px-3 py-2'>
+              Te faltan {formatPrice(missingForFreeShipping)} para el envío gratis
+            </p>
           )}
-        </div>
+          <div className='flex justify-between text-xl font-semibold border-t border-base-300 pt-4'>
+            <span>Total</span>
+            <span>{formatPrice(totalPrice)}</span>
+          </div>
+          <Link to='/checkout' className='btn btn-primary btn-lg uppercase tracking-wide'>
+            Finalizar compra
+          </Link>
+          <button className='btn btn-ghost btn-sm' onClick={clear}>Vaciar carrito</button>
+          <Link to='/' className='link link-hover text-sm text-center'>← Seguir comprando</Link>
+        </aside>
       </div>
-
-      <Link to='/' className='link link-hover inline-block mt-6'>← Seguir comprando</Link>
     </div>
   )
 }
